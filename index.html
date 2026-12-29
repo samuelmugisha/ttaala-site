@@ -197,7 +197,7 @@ footer .band{padding-block:28px}
     <div class="cta"><a class="btn" href="#officers">Meet the AI officers</a><a class="btn ghost" href="#problem">Why it matters</a></div>
     <div class="figs">
       <div><b>5</b><small>AI officers</small></div>
-      <div><b id="fAct">140+</b><small>duties covered</small></div>
+      <div><b>100+</b><small>guardrails</small></div>
     </div>
   </div>
   <div class="console" aria-label="Illustration of the Ttaala operations console">
@@ -341,8 +341,6 @@ const svg=k=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke
 const byId=Object.fromEntries(R.map(r=>[r.id,r]));
 
 // figures
-const nAct=R.reduce((s,r)=>s+r.a.length,0);
-document.getElementById('fAct').textContent=nAct;
 
 // cards
 document.getElementById('cards').innerHTML=R.map(r=>`<button class="oc" style="--c:${r.c}" data-go="${r.id}"><span class="ic">${svg(r.id)}</span><h3>${r.n}</h3><p>${r.b}</p><span class="n">${r.a.length} duties →</span></button>`).join('');
