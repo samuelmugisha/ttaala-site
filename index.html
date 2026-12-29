@@ -114,10 +114,7 @@ nav .btn{min-height:40px;padding:0 18px}
 .gap strong{color:var(--ink)}
 .cmp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
 .cmp h3{font-size:16px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.cmp .scrollbox{max-height:360px;overflow:auto}
-.scene{margin:0;border-bottom:1px solid var(--line);background:#0f1a47}
-.scene img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.scene.px img{object-position:50% 36%}
+.cmp .scrollbox{max-height:440px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mute);font-size:13px;background:var(--bg2);position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
@@ -285,7 +282,7 @@ footer .band{padding-block:28px}
 
 <footer><div class="band"><div class="wrap">
   <a class="logo" href="#top" style="font-size:18px">Ttaala</a>
-  <span>Comparisons are indicative and vary with hospital size, resources and regulatory environment. Photos via Pexels; illustrations by Ttaala.</span>
+  <span>Comparisons are indicative and vary with hospital size, resources and regulatory environment. Photo via Pexels.</span>
 </div></div></footer>
 
 <script>
@@ -350,7 +347,6 @@ R.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const svg=k=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const byId=Object.fromEntries(R.map(r=>[r.id,r]));
-const IMG={safety:['img/safety.svg','Illustration of a patient in a ward bed beside a vital-signs monitor, with a safety check confirmed'],px:['img/patient-experience.jpg','A smiling woman talking on her mobile phone'],audit:['img/audit.svg','Illustration of a receipt under a magnifying glass, with coins and a mobile payment confirmed'],data:['img/data.svg','Illustration of a dashboard screen with performance charts and an insight card'],privacy:['img/privacy.svg','Illustration of a records cabinet and server protected by a shield, beside an access log with one flagged entry']};
 document.getElementById('fAct').textContent=R.reduce((n,r)=>n+r.a.length,0);
 
 // figures
@@ -374,7 +370,7 @@ function show(id,scroll){
       <p class="purpose">${esc(r.p)}</p>
       <div class="gap"><p>There is an important difference between <strong>${esc(r.g[0])}</strong> and <strong>${esc(r.g[1])}</strong>.</p>${r.g.slice(2).map(t=>`<p>${esc(t)}</p>`).join('')}<p><strong>Our AI ${esc(r.n)} closes that gap.</strong></p></div>
     </div>
-    <div class="cmp"><figure class="scene ${r.id}"><img src="${IMG[r.id][0]}" alt="${IMG[r.id][1]}" width="800" height="500"></figure><h3>Who does this job today?</h3>
+    <div class="cmp"><h3>Who does this job today?</h3>
       <div class="scrollbox"><table class="stack"><thead><tr><th>Function</th><th>World-class hospital</th><th>${esc(r.h)}</th></tr></thead><tbody>${r.cmp.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
       <p class="fine">Indicative only: varies with hospital size, resources and setting.</p>
     </div>
