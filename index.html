@@ -130,13 +130,13 @@ tr:last-child td{border-bottom:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-top:8px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:start}
-.col{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:14px}
-.col h4{margin:0 0 10px;font:700 15px var(--hd);display:flex;justify-content:space-between}
-.col h4 span{color:var(--mute);font-weight:500}
-.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cols{display:grid;gap:12px}
+.col{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 14px 14px 16px}
+.col h4{margin:0;font:700 16px/1.25 var(--hd);display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.col h4 span{color:var(--mute);font:500 13.5px 'Red Hat Text',sans-serif}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .col li{font-size:14px;line-height:1.4;padding:9px 10px;background:var(--card);border-radius:8px}
-.col.wide{grid-column:1/-1}.col.wide ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+@media(max-width:700px){.col{grid-template-columns:minmax(0,1fr);gap:10px}.col h4{flex-direction:row;justify-content:space-between;padding-top:0}}
 .col li small{display:block;color:var(--c);font-size:12.5px;margin-top:3px}
 .note{margin-top:16px;color:var(--mute);font-size:14.5px;max-width:80ch;padding-left:14px;border-left:2px solid var(--line)}
 
@@ -374,7 +374,7 @@ function show(id,scroll){
       <div class="legend">${groups.map(g=>`<span style="--c:${F[g.k][1]}"><i></i>${F[g.k][0]} · ${g.items.length}</span>`).join('')}</div></div>
       <div class="mix" aria-label="Share of duties by frequency">${groups.map(g=>`<span style="--c:${F[g.k][1]};width:${g.items.length/N*100}%"></span>`).join('')}</div>
     </div>
-    <div class="cols">${groups.map(g=>`<div class="col${g.k==='co'?' wide':''}" style="--c:${F[g.k][1]}"><h4>${F[g.k][0]}<span>${g.items.length}</span></h4><ul>${g.items.map(a=>`<li>${esc(a[0])}${a[2]&&a[2]!==F[g.k][0]?`<small>${esc(a[2])}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="cols">${groups.map(g=>`<div class="col" style="--c:${F[g.k][1]}"><h4>${F[g.k][0]}<span>${g.items.length} ${g.items.length===1?'duty':'duties'}</span></h4><ul>${g.items.map(a=>`<li>${esc(a[0])}${a[2]&&a[2]!==F[g.k][0]?`<small>${esc(a[2])}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="note">${esc(r.note)}</p>
   </div>
   <div>
