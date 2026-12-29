@@ -136,6 +136,7 @@ tr:last-child td{border-bottom:0}
 .col h4 span{color:var(--mute);font-weight:500}
 .col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .col li{font-size:14px;line-height:1.4;padding:9px 10px;background:var(--card);border-radius:8px}
+.col.wide{grid-column:1/-1}.col.wide ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .col li small{display:block;color:var(--c);font-size:12.5px;margin-top:3px}
 .note{margin-top:16px;color:var(--mute);font-size:14.5px;max-width:80ch;padding-left:14px;border-left:2px solid var(--line)}
 
@@ -373,7 +374,7 @@ function show(id,scroll){
       <div class="legend">${groups.map(g=>`<span style="--c:${F[g.k][1]}"><i></i>${F[g.k][0]} · ${g.items.length}</span>`).join('')}</div></div>
       <div class="mix" aria-label="Share of duties by frequency">${groups.map(g=>`<span style="--c:${F[g.k][1]};width:${g.items.length/N*100}%"></span>`).join('')}</div>
     </div>
-    <div class="cols">${groups.map(g=>`<div class="col" style="--c:${F[g.k][1]}"><h4>${F[g.k][0]}<span>${g.items.length}</span></h4><ul>${g.items.map(a=>`<li>${esc(a[0])}${a[2]&&a[2]!==F[g.k][0]?`<small>${esc(a[2])}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="cols">${groups.map(g=>`<div class="col${g.k==='co'?' wide':''}" style="--c:${F[g.k][1]}"><h4>${F[g.k][0]}<span>${g.items.length}</span></h4><ul>${g.items.map(a=>`<li>${esc(a[0])}${a[2]&&a[2]!==F[g.k][0]?`<small>${esc(a[2])}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>
     <p class="note">${esc(r.note)}</p>
   </div>
   <div>
