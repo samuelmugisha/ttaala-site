@@ -76,9 +76,12 @@ nav .btn{min-height:40px;padding:0 18px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 .problem .lede{margin-top:18px}
-.pfig{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000c}
-.pfig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:70% 30%}
-.problem .tl{grid-column:1/-1}
+.problem .split{grid-template-areas:"txt fig" "tl fig";align-items:stretch;row-gap:36px}
+.problem .split>div:first-child{grid-area:txt}
+.problem .tl{grid-area:tl}
+.pfig{grid-area:fig;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000c;min-height:420px}
+.pfig img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+@media(max-width:860px){.problem .split{grid-template-areas:"txt" "fig" "tl"}.pfig{min-height:0}.pfig img{height:auto;aspect-ratio:3/2}}
 .tl{display:grid;gap:22px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
 .tl h3{font-size:17px}
 .tl .row small{color:var(--mute);font-size:14px;display:block;margin-top:4px}
