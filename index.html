@@ -76,6 +76,9 @@ nav .btn{min-height:40px;padding:0 18px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 .problem .lede{margin-top:18px}
+.pfig{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000c}
+.pfig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:70% 30%}
+.problem .tl{grid-column:1/-1}
 .tl{display:grid;gap:22px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
 .tl h3{font-size:17px}
 .tl .row small{color:var(--mute);font-size:14px;display:block;margin-top:4px}
@@ -221,6 +224,7 @@ footer .band{padding-block:28px}
     <h2 style="margin-top:12px">The specialists that good care depends on don't exist at facility level and, on current budgets, never will.</h2>
     <p class="lede">Many hospitals have a quality committee, an IT officer, an accountant and a records clerk. Few have anyone whose only job is to review every encounter, every login, every invoice and every patient's experience, continuously. That gap is where harm, leakage and breaches go unnoticed.</p>
   </div>
+  <figure class="pfig"><img src="img/problem-doctor.jpg" alt="A smiling female doctor with a stethoscope, arms folded, in a hospital corridor" width="1200" height="800" loading="lazy"></figure>
   <div class="tl" aria-label="A month of oversight compared">
     <div class="row">
       <h3>A quality improvement committee</h3>
@@ -282,7 +286,7 @@ footer .band{padding-block:28px}
 
 <footer><div class="band"><div class="wrap">
   <a class="logo" href="#top" style="font-size:18px">Ttaala</a>
-  <span>Comparisons are indicative and vary with hospital size, resources and regulatory environment. Photo via Pexels.</span>
+  <span>Comparisons are indicative and vary with hospital size, resources and regulatory environment. Photos via Pexels.</span>
 </div></div></footer>
 
 <script>
